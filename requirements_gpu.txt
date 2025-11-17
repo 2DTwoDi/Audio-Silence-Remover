@@ -1,0 +1,6 @@
+numpy
+plotly
+pydub
+scipy
+torch
+fastapi

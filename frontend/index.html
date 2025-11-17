@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Audio Silencer</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🎵 Audio Silencer</h1>
+            <p>Remove silence from your audio files with ease</p>
+        </div>
+
+        <div class="content">
+            <div class="upload-area" id="uploadArea">
+                <div class="upload-icon">📁</div>
+                <div class="upload-text">Drag & Drop your audio file here</div>
+                <div class="upload-hint">or click to browse (MP3, WAV, OGG)</div>
+                <input type="file" id="fileInput" accept="audio/*">
+            </div>
+
+            <div class="file-info" id="fileInfo">
+                <div class="file-name" id="fileName"></div>
+                <div id="fileDetails"></div>
+            </div>
+
+            <div class="slider-container" id="sliderContainer">
+                <div class="slider-group">
+                    <div class="slider-label">
+                        <span>Duration Threshold (seconds)</span>
+                        <span class="slider-value" id="durationValue">0.5s</span>
+                    </div>
+                    <input type="range" id="duration" min="0.1" max="2" value="0.5" step="0.1">
+                    <div style="font-size: 12px; color: #888; margin-top: 8px;">Minimum duration of silence to detect</div>
+                </div>
+
+                <div class="slider-group">
+                    <div class="slider-label">
+                        <span>Audio Intensity Threshold</span>
+                        <span class="slider-value" id="thresholdValue">3000</span>
+                    </div>
+                    <input type="range" id="threshold" min="500" max="10000" value="3000" step="100">
+                    <div style="font-size: 12px; color: #888; margin-top: 8px;">Lower values = more sensitive silence detection</div>
+                </div>
+
+                <div class="slider-group">
+                    <div class="slider-label">
+                        <span>Generate Plot</span>
+                    </div>
+                    <label style="display: flex; align-items: center; gap: 10px; cursor: pointer;">
+                        <input type="checkbox" id="plotFlag" style="width: 20px; height: 20px; cursor: pointer;">
+                        <span style="font-size: 14px; color: #666;">Show visualization plot (for debugging)</span>
+                    </label>
+                </div>
+            </div>
+
+            <div class="waveform-section" id="originalSection">
+                <div class="waveform-container">
+                    <span class="waveform-label">Original Audio</span>
+                    <div class="waveform">
+                        <canvas id="originalWaveform"></canvas>
+                    </div>
+                    <div class="controls">
+                        <button class="play-btn" id="playOriginal">▶</button>
+                        <span class="time-display" id="originalTime">0:00 / 0:00</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="waveform-section" id="processedSection">
+                <div class="waveform-container">
+                    <span class="waveform-label">Processed Audio</span>
+                    <div class="waveform">
+                        <canvas id="processedWaveform"></canvas>
+                    </div>
+                    <div class="controls">
+                        <button class="play-btn" id="playProcessed">▶</button>
+                        <span class="time-display" id="processedTime">0:00 / 0:00</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="processing" id="processing">
+                <div class="spinner"></div>
+                <div>Processing your audio...</div>
+            </div>
+
+            <div class="button-group">
+                <button class="btn btn-secondary" id="resetBtn">Reset</button>
+                <button class="btn btn-primary" id="processBtn" disabled>Process Audio</button>
+                <button class="btn btn-primary" id="downloadBtn" style="display: none;">Download</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
